@@ -225,52 +225,42 @@
 
     </section><!-- /About Section -->
 
-    <!-- Stats Section -->
-    <section id="stats" class="stats section light-background">
+    <!-- Before & After Conversion Section -->
+    <section id="conversion" class="conversion section light-background">
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
 
-        <div class="row justify-content-center">
-          <div class="col-lg-10">
-            <div class="stats-wrapper">
-              <div class="stats-item" data-aos="zoom-in" data-aos-delay="150">
-                <div class="icon-wrapper">
-                  <i class="bi bi-emoji-smile"></i>
-                </div>
-                <span data-purecounter-start="0" data-purecounter-end="232" data-purecounter-duration="1" class="purecounter"></span>
-                <p>Happy Clients</p>
-              </div><!-- End Stats Item -->
-
-              <div class="stats-item" data-aos="zoom-in" data-aos-delay="200">
-                <div class="icon-wrapper">
-                  <i class="bi bi-journal-richtext"></i>
-                </div>
-                <span data-purecounter-start="0" data-purecounter-end="521" data-purecounter-duration="1" class="purecounter"></span>
-                <p>Projects</p>
-              </div><!-- End Stats Item -->
-
-              <div class="stats-item" data-aos="zoom-in" data-aos-delay="250">
-                <div class="icon-wrapper">
-                  <i class="bi bi-headset"></i>
-                </div>
-                <span data-purecounter-start="0" data-purecounter-end="1463" data-purecounter-duration="1" class="purecounter"></span>
-                <p>Hours Of Support</p>
-              </div><!-- End Stats Item -->
-
-              <div class="stats-item" data-aos="zoom-in" data-aos-delay="300">
-                <div class="icon-wrapper">
-                  <i class="bi bi-people"></i>
-                </div>
-                <span data-purecounter-start="0" data-purecounter-end="15" data-purecounter-duration="1" class="purecounter"></span>
-                <p>Hard Workers</p>
-              </div><!-- End Stats Item -->
-            </div>
+        <div class="row justify-content-center text-center mb-4">
+          <div class="col-lg-8">
+            <h2>2D CAD to 3D BIM Conversion</h2>
+            <p>Drag the slider to see how flat 2D AutoCAD drawings are transformed into coordinated, construction-ready 3D Revit models.</p>
           </div>
         </div>
+        <div class="row justify-content-center">
+          <div class="col-lg-10">
+            <div class="ba-slider" id="baSlider" style="--position: 50%;">
+<!-- AFTER Image (3D Revit Model - sits underneath on the right) -->
+              <img src="assets/img/after-3d-revit.jpg" alt="3D Revit BIM Model" class="ba-image ba-after">
+<!-- BEFORE Image (2D AutoCAD Drawing - sits on top on the left) -->
+              <img src="assets/img/before-2d-cad.jpg" alt="2D AutoCAD DWG Drawing" class="ba-image ba-before">
+<!-- Labels -->
+              <span class="ba-label ba-label-before">2D AutoCAD (DWG)</span>
+              <span class="ba-label ba-label-after">3D Revit (BIM)</span>
+<!-- Vertical Divider & Drag Handle -->
 
+              <div class="ba-divider">
+                <div class="ba-handle">
+                  <i class="bi bi-chevron-left"></i>
+                  <i class="bi bi-chevron-right"></i>
+                </div>
+              </div>
+<!-- Invisible Range Input (Handles mouse & mobile touch smoothly) -->
+
+              <input type="range" min="0" max="100" value="50" aria-label="Before and after comparison slider" class="ba-range" id="baRange">
+          </div>
+        </div>
       </div>
-
-    </section><!-- /Stats Section -->
+    </section><!-- /Before & After Conversion Section -->    
 
     <!-- Skills Section -->
     <section id="skills" class="skills section">
