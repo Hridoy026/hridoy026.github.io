@@ -35,7 +35,48 @@
   * License: https://bootstrapmade.com/license/
   ======================================================== -->
 </head>
+<script>
+  const contactForm = document.getElementById("web3forms-contact");
+  const loadingEl = contactForm.querySelector(".loading");
+  const errorEl = contactForm.querySelector(".error-message");
+  const sentEl = contactForm.querySelector(".sent-message");
+  const submitBtn = contactForm.querySelector('button[type="submit"]');
 
+  contactForm.addEventListener("submit", async function (e) {
+    e.preventDefault();
+
+    loadingEl.style.display = "block";
+    errorEl.style.display = "none";
+    sentEl.style.display = "none";
+    submitBtn.disabled = true;
+
+    const formData = new FormData(contactForm);
+
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formData
+      });
+
+      const result = await response.json();
+      loadingEl.style.display = "none";
+
+      if (result.success) {
+        sentEl.style.display = "block";
+        contactForm.reset();
+      } else {
+        errorEl.textContent = result.message || "Something went wrong. Please try again.";
+        errorEl.style.display = "block";
+      }
+    } catch (err) {
+      loadingEl.style.display = "none";
+      errorEl.textContent = "Network error. Please check your connection and try again.";
+      errorEl.style.display = "block";
+    } finally {
+      submitBtn.disabled = false;
+    }
+  });
+</script>
 <body class="index-page">
 
   <header id="header" class="header dark-background d-flex flex-column justify-content-center">
